@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/grpahs.iml" filepath="$PROJECT_DIR$/grpahs.iml" />
+      <module fileurl="file://$PROJECT_DIR$/lista_netezinski_nasocen/lista_netezinski_nasocen.iml" filepath="$PROJECT_DIR$/lista_netezinski_nasocen/lista_netezinski_nasocen.iml" />
+      <module fileurl="file://$PROJECT_DIR$/lista_tezinski_nenasocen/lista_tezinski_nenasocen.iml" filepath="$PROJECT_DIR$/lista_tezinski_nenasocen/lista_tezinski_nenasocen.iml" />
+      <module fileurl="file://$PROJECT_DIR$/matrica_tezinski_nenasocen/matrica_tezinski_nenasocen.iml" filepath="$PROJECT_DIR$/matrica_tezinski_nenasocen/matrica_tezinski_nenasocen.iml" />
+    </modules>
+  </component>
+</project>

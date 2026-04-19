@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/binary/binary.iml" filepath="$PROJECT_DIR$/binary/binary.iml" />
+      <module fileurl="file://$PROJECT_DIR$/bst/bst.iml" filepath="$PROJECT_DIR$/bst/bst.iml" />
+      <module fileurl="file://$PROJECT_DIR$/regular/regular.iml" filepath="$PROJECT_DIR$/regular/regular.iml" />
+      <module fileurl="file://$PROJECT_DIR$/treesExamples.iml" filepath="$PROJECT_DIR$/treesExamples.iml" />
+    </modules>
+  </component>
+</project>

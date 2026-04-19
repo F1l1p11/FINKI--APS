@@ -1,0 +1,125 @@
+import java.util.Scanner;
+
+public class Lab1 {
+
+    public static void transformDLL (DLL<Integer> array,int m)
+    {
+        for (int i=0; i<m; i++)
+        {
+            array.insertBefore (array.getLast().element,array.getFirst());
+            array.deleteLast();
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+
+        DLL<Integer> array = new DLL<>();
+
+        for (int i=0; i<n; i++)
+        {
+            array.insertLast(sc.nextInt());
+        }
+
+        int m = sc.nextInt();
+
+        System.out.println(array.toString());
+
+        transformDLL(array,m);
+
+        System.out.println(array.toString());
+    }
+}
+
+class DLLNode<E> {
+    E element;
+    DLLNode<E> pred, succ;
+
+    DLLNode(E elem, DLLNode<E> pred, DLLNode<E> succ) {
+        this.element = elem;
+        this.pred = pred;
+        this.succ = succ;
+    }
+
+    public String toString() {
+        return element.toString();
+    }
+}
+
+class DLL<E> {
+    private DLLNode<E> first, last;
+
+    public DLL() {
+        this.first = null;
+        this.last = null;
+    }
+
+    public void insertFirst(E o) {
+        DLLNode<E> ins = new DLLNode<>(o, null, first);
+        if (first == null)
+            last = ins;
+        else
+            first.pred = ins;
+        first = ins;
+    }
+
+    public void insertLast(E o) {
+        if (first == null)
+            insertFirst(o);
+        else {
+            DLLNode<E> ins = new DLLNode<>(o, last, null);
+            last.succ = ins;
+            last = ins;
+        }
+    }
+
+    public void insertBefore(E o, DLLNode<E> before) {
+        if (before == first) {
+            insertFirst(o);
+            return;
+        }
+        DLLNode<E> ins = new DLLNode<>(o, before.pred, before);
+        before.pred.succ = ins;
+        before.pred = ins;
+    }
+
+    public E deleteLast() {
+        if (first != null) {
+            if (first.succ == null)
+                return deleteFirst();
+            DLLNode<E> tmp = last;
+            last = last.pred;
+            last.succ = null;
+            return tmp.element;
+        }
+        return null;
+    }
+
+    public E deleteFirst() {
+        if (first != null) {
+            DLLNode<E> tmp = first;
+            first = first.succ;
+            if (first != null) first.pred = null;
+            if (first == null)
+                last = null;
+            return tmp.element;
+        }
+        return null;
+    }
+
+    public DLLNode<E> getFirst() { return first; }
+    public DLLNode<E> getLast() { return last; }
+
+    @Override
+    public String toString() {
+        StringBuilder ret = new StringBuilder();
+        DLLNode<E> tmp = first;
+        while (tmp != null) {
+            ret.append(tmp.element);
+            if (tmp.succ != null) ret.append("<->");
+            tmp = tmp.succ;
+        }
+        return ret.toString();
+    }
+}
